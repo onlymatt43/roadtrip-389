@@ -1,0 +1,9 @@
+"use strict";function viewTrips(){const a=trip();let i="<h2>\u{1F5FA}\uFE0F Voyages</h2>";return S.trips.forEach(t=>{i+=`<div class="card" ${t.id===a.id?'style="border-width:5px"':""}><div class="row"><b>${esc(t.name)}</b><span class="tag">${t.spots.length} spots</span></div>
+      <div class="meta">${t.start||"\u2014"} \u2192 ${t.end||"\u2014"}</div>
+      <div class="btns three"><button data-act="picktrip" data-id="${t.id}" class="${t.id===a.id?"pri":""}">${t.id===a.id?"Actif \u2713":"Activer"}</button><button data-act="edittrip" data-id="${t.id}">\u270E Modifier</button><button data-act="deltrip" data-id="${t.id}">\u{1F5D1}\uFE0F</button></div></div>`}),i+='<button class="big" data-act="newtrip">\u2795 Nouveau voyage</button>',i+=`<h2>Spots de \xAB ${esc(a.name)} \xBB</h2>
+    <label for="kmlfile">\u{1F4E5} Importer un fichier KML (Google My Maps)</label>
+    <input id="kmlfile" type="file" accept=".kml,.kmz,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/xml,text/xml" data-chg="kml">
+    <div class="small">Dans My Maps : \u22EE \u2192 Exporter en KML/KMZ (coche \xAB Exporter en KML \xBB). Sur iPhone, choisis le fichier dans l'app Fichiers.</div>
+    <button class="big" data-act="addhere">\u2795 Ajouter un spot ici (GPS)</button>`,a.spots.slice().sort((t,d)=>t.order-d.order).forEach(t=>{i+=`<div class="card"><div class="row"><b>${esc(t.name)}</b><span class="tag">${{todo:"\xC0 faire",done:"Fait",skipped:"Saut\xE9",later:"Plus tard"}[t.status]}</span></div>
+      <div class="meta">${t.lat.toFixed(4)}, ${t.lng.toFixed(4)}${t.date?" \xB7 "+t.date:""} \xB7 ${esc(PREFS[t.pref||"any"])}</div>
+      <div class="btns three"><button data-act="up" data-id="${t.id}">\u25B2</button><button data-act="down" data-id="${t.id}">\u25BC</button><button data-act="editspot" data-id="${t.id}">\u270E</button></div></div>`}),i}
