@@ -34,3 +34,6 @@ Fichiers statiques à la racine. Pour tester : `python3 -m http.server`. Déploi
 
 ## Look (thème)
 Tout le look est dans `theme.css` (copié dans `dist/theme.css`). Voir `CLAUDE.md` pour les règles de modification et la procédure sûre (branche `look`, branche `v1-voyage` (version de référence) pour revenir en arrière).
+
+## Guide complet
+Voir `GUIDE.md` : installation, utilisation, synchro/GPS, import KML, look, déploiement, limites connues.
