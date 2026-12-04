@@ -33,4 +33,4 @@ Fichiers statiques à la racine. Pour tester : `python3 -m http.server`. Déploi
 - Open-Meteo n'a pas pu être testé en direct depuis le bac à sable (météo simulée dans les tests).
 
 ## Look (thème)
-Tout le look est dans `theme.css` (copié dans `dist/theme.css`). Voir `CLAUDE.md` pour les règles de modification et la procédure sûre (branche `look`, étiquette `v1-voyage` pour revenir en arrière).
+Tout le look est dans `theme.css` (copié dans `dist/theme.css`). Voir `CLAUDE.md` pour les règles de modification et la procédure sûre (branche `look`, branche `v1-voyage` (version de référence) pour revenir en arrière).

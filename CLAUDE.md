@@ -17,7 +17,7 @@ Cette app est utilisée en voyage dans des zones SANS RÉSEAU (route 389, Trans-
 1. Travaille sur une branche (`look`), pas sur `main` : Vercel crée alors une adresse d'aperçu.
 2. Vérifie l'aperçu sur l'iPhone, y compris en mode nuit.
 3. Fusionne dans `main` seulement quand l'utilisateur est satisfait.
-4. Pour revenir en arrière : étiquette Git `v1-voyage` (version de référence qui fonctionne), ou Vercel → Deployments → Promote/Rollback.
+4. Pour revenir en arrière : branche Git `v1-voyage` (version de référence qui fonctionne, ne jamais la modifier), ou Vercel → Deployments → Promote/Rollback.
 
 ## Ne pas faire pendant le voyage
 Aucun déploiement non essentiel pendant que l'utilisateur est sur la route.
