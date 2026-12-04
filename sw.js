@@ -1,6 +1,6 @@
 /* Service worker : coquille de l'app en cache (hors ligne d'abord). Pas de Background Sync (iOS ne le supporte pas). */
-const V = 'rt389-v1.0.0';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'suncalc.js', 'manifest.webmanifest',
+const V = 'rt389-v1.1.0';
+const SHELL = ['./', 'index.html', 'theme.css', 'style.css', 'app.js', 'suncalc.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

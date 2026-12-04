@@ -31,3 +31,6 @@ Fichiers statiques à la racine. Pour tester : `python3 -m http.server`. Déploi
 - L'icône 512 px a été omise (icônes 192 + apple-touch-icon seulement). Sur iPhone, la vibration est généralement non supportée : les alertes sont des bannières à l'écran.
 - Les coordonnées marquées ≈ (Baie-Comeau, Fermont, Labrador City, Churchill Falls, Goose Bay) et le km de Labrador City sont estimés : à confirmer.
 - Open-Meteo n'a pas pu être testé en direct depuis le bac à sable (météo simulée dans les tests).
+
+## Look (thème)
+Tout le look est dans `theme.css` (copié dans `dist/theme.css`). Voir `CLAUDE.md` pour les règles de modification et la procédure sûre (branche `look`, étiquette `v1-voyage` pour revenir en arrière).

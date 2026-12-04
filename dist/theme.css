@@ -1,0 +1,39 @@
+/* ============================================================
+   THEME.CSS : tout le LOOK de l'app est ici (couleurs, police, tailles, arrondis).
+   Pour changer l'apparence, modifie SEULEMENT ce fichier.
+   Ne touche pas aux fichiers .js (logique : carburant, synchro, GPS, calculs).
+   Garde les boutons gros et très contrastés : l'app s'utilise avec des gants, au soleil ou la nuit.
+   ============================================================ */
+
+:root{
+  /* ---- Couleurs (mode jour) ---- */
+  --bg:#ffffff;        /* fond de l'app */
+  --fg:#000000;        /* texte */
+  --card:#f1f3f5;      /* fond des cartes */
+  --bd:#000000;        /* bordures */
+  --mut:#333;          /* texte secondaire */
+  --pri:#0b3d91;       /* bouton principal (Y aller, onglet actif) */
+  --pri-fg:#fff;       /* texte du bouton principal */
+  --ok:#0a6b1e;        /* vert : Fait, bon score */
+  --warn:#b35c00;      /* orange */
+  --bad:#b00020;       /* rouge : alertes, mauvais score */
+  --btn:#e3e7ec;       /* fond des boutons normaux */
+
+  /* ---- Police et tailles ---- */
+  --police:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --taille-texte:17px;
+  --hauteur-bouton:56px;
+  --hauteur-gros-bouton:72px;
+  --taille-gros-bouton:22px;
+
+  /* ---- Formes ---- */
+  --arrondi-bouton:12px;
+  --arrondi-carte:14px;
+}
+
+/* ---- Mode nuit (rouge sombre) : préserve la vision de nuit ---- */
+body.night{--bg:#120000;--fg:#ff4a3d;--card:#220000;--bd:#6b0000;--mut:#c0392b;--pri:#5a0000;--pri-fg:#ff6a5a;--ok:#c0392b;--warn:#ff4a3d;--bad:#ff2a1a;--btn:#330000}
+
+/* ---- Luminosité minimale (fond très sombre, ménage la batterie) ---- */
+body.dim{--bg:#000;--fg:#555;--card:#050505;--bd:#222;--mut:#3a3a3a;--pri:#0a0a0a;--pri-fg:#666;--ok:#2d5a35;--warn:#6b4a1a;--bad:#6b1a1a;--btn:#0c0c0c}
+body.dim.night{--fg:#5a1a14;--mut:#3a100c;--pri-fg:#6a2018;--bd:#2a0505}
