@@ -549,6 +549,7 @@ async function fetchWeather() {
 async function sync(reason) {
   if (syncing) return;
   syncing = true; renderTop();
+  getFix(true).then(render);   // actualise aussi la position GPS (marche sans réseau)
   try {
     META.lastAttempt = Date.now();
     if (!await ping()) throw new Error('pas de réseau');
@@ -564,14 +565,14 @@ async function sync(reason) {
 }
 
 /* ---------- GPS / écran allumé ---------- */
-function getFix() {
+function getFix(fresh) {
   return new Promise(res => {
     if (!navigator.geolocation) { GPSERR = 'GPS indisponible'; return res(null); }
     navigator.geolocation.getCurrentPosition(p => {
       POS = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() };
       GPSERR = ''; DB.set('pos', POS); res(POS);
     }, e => { GPSERR = e.code === 1 ? 'accès refusé' : 'pas de signal'; res(null); },
-    { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+    { enableHighAccuracy: true, timeout: 20000, maximumAge: fresh ? 0 : 60000 });
   });
 }
 async function wakeLock(on) {
