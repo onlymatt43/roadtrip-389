@@ -42,9 +42,11 @@ Après une mise à jour du site : ferme l'app et rouvre-la **deux fois** pour ch
 
 **Mode nuit** : bouton 🌙 en haut.
 
-## 4. Spots : import du KML
-- Voyages → « Importer un fichier KML » (fichier depuis l'app Fichiers). Les .kmz sont aussi lus.
-- Le fichier `Route_389_et_Labrador_spots_photo.kml` (35 spots, du sud au nord) a été testé : 35 sur 35 lus.
+## 4. Spots : préchargés + import du KML
+- **Les 35 spots du fichier `Route_389_et_Labrador_spots_photo.kml` sont préchargés dans l'app** (fichier `spots.js`). Ils se chargent une seule fois, au premier lancement, dans le **voyage actif** (par défaut « Manic-5 »). Si tu les as déjà importés à la main, il n'y a pas de doublons. Un spot que tu supprimes ne revient pas.
+- Pour modifier la liste préchargée, il faut modifier `spots.js` et `dist/spots.js` (les spots déjà chargés sur un téléphone ne sont pas rechargés).
+- Pour ajouter d'autres spots : Voyages → « Importer un fichier KML » (fichier depuis l'app Fichiers). Les .kmz sont aussi lus.
+- Le fichier KML (35 spots, du sud au nord) a été testé : 35 sur 35 lus.
 - Tous les spots vont dans **le voyage actif** (les dossiers du KML sont ignorés). Choix voulu : tous dans le même voyage pour avoir les distances entre chaque spot.
 - Un deuxième import ne crée pas de doublons (même nom + même position).
 - Tous les spots arrivent avec la lumière « Peu importe » : règle-la spot par spot (✎ Modifier) pour avoir les alertes de lever, heure dorée ou heure bleue.
@@ -75,10 +77,10 @@ Après une mise à jour du site : ferme l'app et rouvre-la **deux fois** pour ch
 - `vercel.json` : `sw.js` sans cache, bon type pour le manifeste.
 
 ## 9. Pour le développeur / l'IA
-- **`dist/` est ce qui est déployé** : `index.html`, `style.css` (minifié depuis `style.css` avec esbuild), `theme.css`, `suncalc.js` (minifié), `sw.js`, `manifest.webmanifest`, `vercel.json`, `icons/`, et le code découpé en `p1.js` … `p17.js` (code minifié).
+- **`dist/` est ce qui est déployé** : `index.html`, `spots.js` (spots préchargés), `style.css` (minifié depuis `style.css` avec esbuild), `theme.css`, `suncalc.js` (minifié), `sw.js`, `manifest.webmanifest`, `vercel.json`, `icons/`, et le code découpé en `p1.js` … `p17.js` (code minifié).
 - `app.js` (racine) est la **source lisible** de la logique. Les fichiers `p*.js` ont été générés à partir de lui, mais **il n'existe pas de script de reconstruction** : les dernières modifications (synchro + GPS, stations passées repliées, heure de départ) ont été appliquées **à la main aux deux** (`app.js` et le `p*.js` concerné). Toute modification de logique doit être répercutée aux deux endroits, ou un script de build doit être ajouté.
 - Le style source est `style.css` (mise en page) + `theme.css` (look). `dist/style.css` se régénère avec `esbuild style.css --minify`.
-- Service worker : cache `rt389-v1.1.0`, stale-while-revalidate, même origine seulement (l'API météo passe directement). Incrémenter la version du cache et mettre à jour la liste `SHELL` à chaque ajout ou changement de fichier.
+- Service worker : cache `rt389-v1.2.0`, stale-while-revalidate, même origine seulement (l'API météo passe directement). Incrémenter la version du cache et mettre à jour la liste `SHELL` à chaque ajout ou changement de fichier.
 - Icônes : `dist/` ne contient que l'icône 192 px (réutilisée comme icône d'écran d'accueil) ; la racine a aussi une 512 px, non utilisée par la version déployée.
 - Tests réalisés en local (Playwright, profil iPhone 13, météo simulée) : rechargement hors ligne, synchro automatique au retour du réseau, cache conservé après échec, synchro au retour en premier plan, import KML (35/35), position GPS simulée, stations passées, heure de départ, rendu identique avant/après `theme.css`.
 

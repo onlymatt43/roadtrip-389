@@ -690,12 +690,23 @@ setInterval(() => { if (navigator.onLine && !document.hidden && META.lastFailed)
 setInterval(() => { if (!document.hidden) renderTop(); }, 30000);
 
 /* ---------- démarrage ---------- */
+function seedSpots() {   // charge les spots préchargés une seule fois (sans doublon)
+  if (S.seedV || typeof SEED_SPOTS === 'undefined') return;
+  const t = trip(), all = S.trips.flatMap(x => x.spots);
+  let max = t.spots.reduce((m, s) => Math.max(m, s.order), 0);
+  SEED_SPOTS.forEach(f => {
+    if (all.some(s => s.name === f.name && Math.abs(s.lat - f.lat) < 1e-5 && Math.abs(s.lng - f.lng) < 1e-5)) return;
+    t.spots.push({ id: uid(), name: f.name, lat: f.lat, lng: f.lng, note: f.note, status: 'todo', order: ++max, pref: 'any', dwell: 30, date: '' });
+  });
+  S.seedV = 1; save();
+}
 (async function init() {
   await DB.open();
   S = (await DB.get('state')) || defaults();
   S.settings = Object.assign(defaults().settings, S.settings);
   S.plan = S.plan || { start: '' };
   if (!S.activeTrip || !S.trips.find(t => t.id === S.activeTrip)) S.activeTrip = S.trips[0].id;
+  seedSpots();
   METEO = (await DB.get('meteo')) || {};
   META = Object.assign(META, (await DB.get('meta')) || {});
   POS = (await DB.get('pos')) || null;
