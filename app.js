@@ -79,7 +79,7 @@ function defaults() {
     fuel: { value: null, atKm: null, at: 0 },
     roadNotes: { qc: { text: '', at: 0 }, nl: { text: '', at: 0 } },
     itin: { active: false, startedAt: 0 },
-    pendingExport: false, changes: 0
+    plan: { start: '' }, pendingExport: false, changes: 0
   };
 }
 const save = () => DB.set('state', S);
@@ -210,7 +210,12 @@ function buildPlan(spots, from, t0) {
     return r;
   });
 }
-const nowPlan = q => buildPlan(q, POS, Date.now());
+function startTime() {
+  if (S.itin.active || !S.plan || !S.plan.start) return Date.now();
+  const t = Date.parse(S.plan.start);
+  return isFinite(t) && t > Date.now() ? t : Date.now();
+}
+const nowPlan = q => buildPlan(q, POS, startTime());
 function suggestion(plan) {
   const q = plan.map(p => p.spot);
   for (let i = 0; i < Math.min(plan.length, 4); i++) {
@@ -326,6 +331,10 @@ function spotCard(s, i, p, kind) {
   h += `<details><summary>☀️ Soleil (aube, lever, dorée, coucher, bleue)</summary>${sunTable(s)}</details></article>`;
   return h;
 }
+function startPanel() {
+  const t = (S.plan && S.plan.start) || '', fut = t && Date.parse(t) > Date.now();
+  return `<div class="panel"><label for="startat">🕒 Heure de départ (pour comparer)</label><input id="startat" type="datetime-local" value="${esc(t)}" data-chg="start"><div class="btns"><button data-act="startnow" class="full">Départ maintenant</button></div><div class="small">${fut ? 'Plan calculé pour un départ le ' + new Date(t).toLocaleDateString('fr-CA', { weekday: 'long', day: 'numeric', month: 'long' }) + ' à ' + fmtT(Date.parse(t)) + '. Météo et lumière suivent ce départ.' : 'Départ maintenant. Choisis une heure pour voir arrivées, météo et lumière à ce moment.'}</div></div>`;
+}
 function viewToday() {
   const t = trip(), L = activeList();
   const plan = nowPlan(L.queue);
@@ -340,6 +349,7 @@ function viewToday() {
     } else h += '<div class="sugg">Plus aucun spot dans la liste du jour 🎉</div>';
     h += '<button class="big bad" data-act="stopitin">⏹ Arrêter l\'itinéraire</button></div>';
   } else {
+    h += startPanel();
     h += `<button class="big pri" data-act="startitin">🚗 On commence l'itinéraire</button>`;
   }
   if (!t.spots.length) h += `<div class="card">Aucun spot dans « ${esc(t.name)} ». Va dans <b>Voyages</b> pour importer un fichier KML, ou ajoute un spot ici avec le GPS.</div>`;
@@ -642,6 +652,7 @@ const ACT = {
     if (!confirm('Supprimer ce voyage et ses spots ?')) return;
     S.trips = S.trips.filter(t => t.id !== el.dataset.id); if (S.activeTrip === el.dataset.id) S.activeTrip = S.trips[0].id; touch(true); render();
   },
+  startnow: () => { S.plan = { start: '' }; save(); render(); },
   exportfile: () => exportFile(true), exportdl: () => exportFile(false)
 };
 function setStatus(id, st) { const s = trip().spots.find(x => x.id === id); s.status = st; touch(); render(); }
@@ -663,6 +674,7 @@ document.addEventListener('change', async e => {
     if (k === 'autonomy') { const v = parseFloat(el.value); S.fuel = { value: isNaN(v) ? null : v, atKm: routePos(POS)?.km ?? null, at: Date.now() }; save(); }
     else if (k === 'set') { S.settings[el.dataset.k] = el.dataset.k === 'dir' ? el.value : (parseFloat(el.value) || 0); save(); }
     else if (k === 'night' || k === 'dim') { S.settings[k] = el.checked; save(); }
+    else if (k === 'start') { S.plan = { start: el.value }; el.blur(); save(); }
     else if (k === 'roadnote') { S.roadNotes[el.dataset.k] = { text: el.value, at: Date.now() }; save(); }
     else if (k === 'kml' && el.files[0]) await importKML(el.files[0]);
     else if (k === 'json' && el.files[0]) await importJSON(el.files[0]);
@@ -682,6 +694,7 @@ setInterval(() => { if (!document.hidden) renderTop(); }, 30000);
   await DB.open();
   S = (await DB.get('state')) || defaults();
   S.settings = Object.assign(defaults().settings, S.settings);
+  S.plan = S.plan || { start: '' };
   if (!S.activeTrip || !S.trips.find(t => t.id === S.activeTrip)) S.activeTrip = S.trips[0].id;
   METEO = (await DB.get('meteo')) || {};
   META = Object.assign(META, (await DB.get('meta')) || {});
