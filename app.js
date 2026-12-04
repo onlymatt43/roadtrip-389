@@ -353,7 +353,11 @@ function viewRoute() {
   const fi = fuelInfo(), fw = S.settings.dir === 'N';
   let h = '<h2>⛽ Stations d\'essence</h2><div class="small">Horaires d\'hiver à vérifier avant de compter sur une station. Coordonnées marquées ≈ : centre du lieu, à confirmer.</div>';
   const list = fw ? STATIONS : STATIONS.slice().reverse();
+  let passed = '';
   list.forEach((s, i) => {
+    const before = h;
+    h = '';
+    const behind = fi.pr && fi.pr.off <= 80 && (fw ? s.km < fi.pr.km - 5 : s.km > fi.pr.km + 5);
     const nx = list[i + 1];
     const gap = nx ? Math.abs(nx.km - s.km) : null;
     const d = POS ? Math.round(hav(POS, s) * 1.3) : null;
@@ -365,7 +369,9 @@ function viewRoute() {
     if (s.id === 'fe' && fw) h += '<div class="meta"><b>⚠️ ~248 km sans essence entre Relais Gabriel et Fermont : le plus long tronçon de la 389.</b></div>';
     if (s.id === 'm5') h += '<div class="meta">Prochaine station à ~104 km (Relais Gabriel).</div>';
     h += `<div class="btns"><a class="btn pri full" href="${navUrl(s)}" target="_blank" rel="noopener">🧭 Y aller</a></div></div>`;
+    if (behind) { passed += h; h = before; } else h = before + h;
   });
+  if (passed) h += `<details><summary>Stations déjà passées</summary>${passed}</details>`;
   h += `<h2>🛣️ État des routes</h2>
     <a class="link" href="https://www.quebec511.info/fr/" target="_blank" rel="noopener">Québec 511 — route 389 ↗</a>
     <a class="link" href="https://511nl.ca/" target="_blank" rel="noopener">511 Terre-Neuve-et-Labrador ↗</a>
